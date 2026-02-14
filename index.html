@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor Tilvia - San Valentín</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d4436d;
+            --light: #fef5f7;
+            --dark: #2a1f2e;
+            --accent: #f4a4b8;
+            --gold: #d4af37;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--light) 0%, #fce8f0 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Fondo animado con partículas flotantes */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 67, 109, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 10%;
+            right: -100px;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(244, 164, 184, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -80px;
+            animation: pulse 8s ease-in-out infinite 1s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, #c72350 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--dark);
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 3;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.7; }
+            50% { transform: translateX(-50%) translateY(-10px); opacity: 1; }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--primary);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Sección de Frases */
+        .phrases {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phrases-container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 80px;
+            color: var(--dark);
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .phrase-card {
+            background: white;
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(212, 67, 109, 0.08);
+            border-left: 5px solid var(--primary);
+            animation: fadeInUp 1s ease-out backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phrase-card:nth-child(1) { animation-delay: 0.2s; }
+        .phrase-card:nth-child(2) { animation-delay: 0.4s; }
+        .phrase-card:nth-child(3) { animation-delay: 0.6s; }
+        .phrase-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .phrase-card::before {
+            content: '"';
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            color: var(--primary);
+            opacity: 0.05;
+            top: -40px;
+            left: -20px;
+            z-index: 0;
+        }
+
+        .phrase-card p {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: var(--dark);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .phrase-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 50px rgba(212, 67, 109, 0.15);
+        }
+
+        /* Sección de Fotos */
+        .photos {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .photo-placeholder {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--light) 0%, var(--accent) 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-placeholder::after {
+            content: '♥';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            color: white;
+            opacity: 0.7;
+            font-weight: bold;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(212, 67, 109, 0.2);
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .photo-placeholder:hover .photo-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sección Te Amo */
+        .confession {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, #c72350 100%);
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .confession::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .confession::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+            animation: pulse 6s ease-in-out infinite 0.5s;
+        }
+
+        .confession-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+        }
+
+        .te-amo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 15vw, 8rem);
+            font-weight: 900;
+            color: white;
+            letter-spacing: -3px;
+            line-height: 1.1;
+            margin-bottom: 50px;
+            filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Animaciones del "Te amo" */
+        .te-amo {
+            animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+                       glow 2s ease-in-out infinite 1s;
+            opacity: 0;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(100px);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5),
+                            0 0 40px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.8),
+                            0 0 60px rgba(255, 255, 255, 0.5),
+                            0 0 100px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        /* Hearts animados */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: white;
+            font-size: clamp(2rem, 5vw, 3rem);
+            opacity: 0.7;
+            animation: heartFloat 6s ease-in infinite;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 6s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 0.5s; animation-duration: 7s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 1s; animation-duration: 6.5s; }
+        .heart:nth-child(4) { left: 40%; animation-delay: 1.5s; animation-duration: 7.5s; }
+        .heart:nth-child(5) { left: 50%; animation-delay: 0.3s; animation-duration: 6.8s; }
+        .heart:nth-child(6) { left: 60%; animation-delay: 0.8s; animation-duration: 7.2s; }
+        .heart:nth-child(7) { left: 70%; animation-delay: 1.2s; animation-duration: 6.3s; }
+        .heart:nth-child(8) { left: 80%; animation-delay: 0.2s; animation-duration: 7.5s; }
+        .heart:nth-child(9) { left: 90%; animation-delay: 1.5s; animation-duration: 6.8s; }
+
+        @keyframes heartFloat {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) scale(0.5);
+            }
+            10% {
+                opacity: 0.8;
+                transform: translateX(-20px) scale(1) rotate(-20deg);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translateX(20px) rotate(20deg);
+            }
+            90% {
+                opacity: 0.8;
+                transform: translateX(-10px);
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(0) scale(0.5);
+            }
+        }
+
+        /* Botón Footer */
+        .footer {
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+            text-align: center;
+            background: var(--dark);
+            color: white;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .heart-icon {
+            display: inline-block;
+            color: var(--primary);
+            animation: heartBeat 1.2s ease-in-out infinite;
+            margin: 0 8px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .phrase-card {
+                padding: 30px 20px;
+            }
+
+            .phrase-card p {
+                font-size: 1.3rem;
+            }
+
+            .te-amo {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas flotantes de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Feliz San Valentín</h1>
+            <p>Quería compartir esto contigo</p>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14M19 18l-7 7-7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Frases -->
+    <section class="phrases">
+        <div class="phrases-container">
+            <h2 class="section-title">Cosas que quería decirte</h2>
+            <div class="phrase-card">
+                <p>En cada etapa de mi vida hay recuerdos bonitos, pero desde que estás tú, todos tienen un significado diferente. Feliz San Valentín, mi lugar favorito.</p>
+            </div>
+            <div class="phrase-card">
+                <p>No necesito un día especial para amarte, pero sí quiero aprovechar este para recordarte que eres la historia más bonita que me ha pasado.</p>
+            </div>
+            <div class="phrase-card">
+                <p>Si volviera al inicio de todo, te elegiría otra vez. Y si el camino se repite mil veces, mil veces caminaría hacia ti.</p>
+            </div>
+            <div class="phrase-card">
+                <p>Gracias por ser mi calma cuando dudo, mi sonrisa cuando me falta ánimo y la razón por la que cada plan tiene más sentido. Feliz San Valentín, mi amor.</p>
+            </div>
+        </div>
+    </section>
+
+     <!-- Sección de Fotos -->
+     <section class="photos">
+        <h2 class="section-title">Nuestros Momentos</h2>
+        <div class="gallery">
+            <div class="photo-placeholder" style="background-image: url('foto1.jpg'); background-size: cover; background-position: center;">
+                <div class="photo-label">Ese 31 de diciembre</div>
+            </div>
+            <div class="photo-placeholder" style="background-image: url('Foto2.jpg');background-size: cover; background-position: center;">
+                <div class="photo-label">Mi niña hermosa</div>
+            </div>
+            <div class="photo-placeholder" style="background-image: url('foto3.jpg');background-size: cover; background-position: center;">
+                <div class="photo-label">Nuestro primera cita</div>
+            </div>
+            <div class="photo-placeholder" style="background-image: url('foto4.jpeg'); background-size: cover; background-position: center;">
+                <div class="photo-label">Ella y su ramo</div>
+            </div>
+            <div class="photo-placeholder" style="background-image: url('foto5.jpeg'); background-size: cover; background-position: center;">
+                <div class="photo-label">Mi novia</div>
+            </div>
+            <div class="photo-placeholder" style="background-image: url('foto6.jpg'); background-size: cover; background-position: center;">
+                <div class="photo-label">Mi Morena</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sección Te Amo -->
+    <section class="confession">
+        <div class="floating-hearts" id="hearts"></div>
+        <div class="confession-content">
+            <div class="te-amo">Te Amo mi tilvia hermosa</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Con todo mi corazón<span class="heart-icon">♥</span>Siempre tuyo</p>
+    </footer>
+
+    <script>
+        // Crear partículas flotantes
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (3 + Math.random() * 7) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Crear corazones flotantes
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            for (let i = 0; i < 9; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '♥';
+                heart.style.bottom = '-50px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Inicializar al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            createHearts();
+
+            // Efecto parallax suave en scroll
+            window.addEventListener('scroll', () => {
+                const parallaxElements = document.querySelectorAll('.hero::before, .hero::after');
+                const scrollPos = window.scrollY;
+                parallaxElements.forEach(el => {
+                    el.style.transform = `translateY(${scrollPos * 0.5}px)`;
+                });
+            });
+        });
+
+        // Click en fotos para reacción visual
+        document.querySelectorAll('.photo-placeholder').forEach(photo => {
+            photo.addEventListener('click', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 10);
+            });
+        });
+    </script>
+</body>
+</html>
